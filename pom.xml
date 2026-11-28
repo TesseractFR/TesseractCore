@@ -13,9 +13,9 @@
 
     <distributionManagement>
         <repository>
-            <id>github-core</id>
-            <name>GitHub Packages</name>
-            <url>https://maven.pkg.github.com/TesseractFR/TesseractCore</url>
+            <id>tesseract</id>
+            <name>Tesseract Maven</name>
+            <url>https://maven.tesseract.onl</url>
         </repository>
     </distributionManagement>
 
@@ -168,8 +168,8 @@
             <url>https://repo.extendedclip.com/content/repositories/placeholderapi/</url>
         </repository>
         <repository>
-            <id>github</id>
-            <url>https://maven.pkg.github.com/TesseractFR/TesseractLib</url>
+            <id>tesseract</id>
+            <url>https://maven.tesseract.onl</url>
         </repository>
     </repositories>
 
