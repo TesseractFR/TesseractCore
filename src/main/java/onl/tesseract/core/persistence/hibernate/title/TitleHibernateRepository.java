@@ -16,7 +16,7 @@ public final class TitleHibernateRepository implements TitleRepository {
 
     @Override
     public Title save(Title entity) {
-        Title saved = DaoUtils.queryInsideTransaction(
+        Title saved = DaoUtils.saveInsideTransaction(
                 session -> session.merge(TitleEntity.fromModel(entity)).toModel());
         if (saved == null)
             throw new AssertionError();

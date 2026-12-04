@@ -42,6 +42,30 @@ public final class DaoUtils {
     }
 
     /**
+     * Run the action inside a new session and transaction, commit the transaction, then return the result.
+     * Any exception is logged, the transaction is rolled back and {@code null} is returned.
+     *
+     * @return The result of the action, or {@code null} if an exception occurred
+     */
+    @Nullable
+    public static <T> T saveInsideTransaction(Function<Session, T> action) {
+        Transaction transaction = null;
+        try {
+            try (Session session = HibernateUtil.INSTANCE.getSessionFactory().openSession()) {
+                transaction = session.beginTransaction();
+                T result = action.apply(session);
+                transaction.commit();
+                return result;
+            }
+        } catch (Exception e) {
+            log.error("Error executing inside transaction", e);
+            if (transaction != null && transaction.isActive())
+                transaction.rollback();
+        }
+        return null;
+    }
+
+    /**
      * Run the action inside a new session and transaction and return its result.
      * <p>
      * The transaction is <b>not</b> committed: the session is closed as soon as the result is computed.

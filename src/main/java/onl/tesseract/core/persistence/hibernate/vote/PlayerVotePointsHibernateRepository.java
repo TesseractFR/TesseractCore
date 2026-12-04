@@ -27,7 +27,7 @@ public final class PlayerVotePointsHibernateRepository implements PlayerVotePoin
 
     @Override
     public PlayerVotePoints save(PlayerVotePoints entity) {
-        PlayerVotePoints saved = DaoUtils.queryInsideTransaction(
+        PlayerVotePoints saved = DaoUtils.saveInsideTransaction(
                 session -> session.merge(PlayerVotePointsEntity.fromModel(entity)).toModel());
         if (saved == null)
             throw new AssertionError();

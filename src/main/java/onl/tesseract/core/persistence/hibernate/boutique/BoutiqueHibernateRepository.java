@@ -24,8 +24,16 @@ public final class BoutiqueHibernateRepository implements BoutiqueRepository {
 
     @Override
     public PlayerBoutiqueInfo save(PlayerBoutiqueInfo entity) {
-        PlayerBoutiqueInfo saved = DaoUtils.queryInsideTransaction(
-                session -> toModel(session.merge(fromModel(entity))));
+        PlayerBoutiqueInfo saved = DaoUtils.saveInsideTransaction(session -> {
+            TPlayerInfo info = fromModel(entity);
+            // The boutique model does not carry gender and locale: keep the stored values.
+            TPlayerInfo existing = session.find(TPlayerInfo.class, entity.getPlayerID());
+            if (existing != null) {
+                info.setGenre(existing.getGenre());
+                info.setLocale(existing.getLocale());
+            }
+            return toModel(session.merge(info));
+        });
         if (saved == null)
             throw new AssertionError();
         return saved;
