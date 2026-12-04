@@ -32,15 +32,11 @@ public final class DailyConnectionHibernateRepository implements DailyConnection
         DaoUtils.executeInsideTransaction(session -> session.merge(toEntity(dates)));
     }
 
-    /**
-     * Note: the arguments are passed as (lastConnection, firstConnection) to an entity constructor declared as
-     * (firstConnection, lastConnection). This mirrors the former Kotlin implementation exactly.
-     */
     public static PlayerConnectionDatesEntity toEntity(PlayerConnectionDates dates) {
         return new PlayerConnectionDatesEntity(
                 new PlayerConnectionDatesEntity.CompositeId(dates.getPlayerID(), dates.getServer()),
-                dates.getLastConnection(),
-                dates.getFirstConnection());
+                dates.getFirstConnection(),
+                dates.getLastConnection());
     }
 
     public static PlayerConnectionDates toModel(PlayerConnectionDatesEntity entity) {
