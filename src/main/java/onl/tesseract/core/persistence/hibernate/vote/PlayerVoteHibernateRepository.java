@@ -50,7 +50,8 @@ public final class PlayerVoteHibernateRepository implements PlayerVoteRepository
             query.setParameter("start", Timestamp.from(start.toInstant()));
             query.setParameter("endd", Timestamp.from(end.toInstant()));
             return query.getResultList().stream()
-                    .map(row -> new TopVoter((UUID) row[0], (Integer) row[1]))
+                    // count(*) is returned as a Long by Hibernate
+                    .map(row -> new TopVoter((UUID) row[0], ((Number) row[1]).intValue()))
                     .toList();
         });
         return result != null ? result : List.of();
