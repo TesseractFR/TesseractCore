@@ -26,10 +26,10 @@ public class MarketCurrencyCommand extends CommandContext {
         BoutiqueService boutiqueService = ServiceContainer.get(BoutiqueService.class);
 
         boutiqueService.addMarketCurrency(playerArg.get().getUniqueId(), amount.get());
-        sender.sendMessage("Le joueur " + player.getName() + " a reçu " + amount + " lys d'or");
+        sender.sendMessage("Le joueur " + player.getName() + " a reçu " + amount.get() + " lys d'or");
         Player online = player.getPlayer();
         if (online != null)
-            online.sendMessage(ChatFormats.COSMETICS.append(Component.text("Vous avez reçu " + amount + " lys d'or")));
+            online.sendMessage(ChatFormats.COSMETICS.append(Component.text("Vous avez reçu " + amount.get() + " lys d'or")));
     }
 
     @Command
@@ -40,11 +40,11 @@ public class MarketCurrencyCommand extends CommandContext {
         BoutiqueService boutiqueService = ServiceContainer.get(BoutiqueService.class);
 
         boutiqueService.addMarketCurrency(playerArg.get().getUniqueId(), -amount.get());
-        sender.sendMessage("Le joueur " + player.getName() + " a perdu " + amount + " lys d'or");
+        sender.sendMessage("Le joueur " + player.getName() + " a perdu " + amount.get() + " lys d'or");
         Player online = player.getPlayer();
         if (online != null)
             online.sendMessage(ChatFormats.COSMETICS.append(
-                    Component.text("Vous avez été déduit de " + amount + " lys d'or")));
+                    Component.text("Vous avez été déduit de " + amount.get() + " lys d'or")));
     }
 
     @Command
