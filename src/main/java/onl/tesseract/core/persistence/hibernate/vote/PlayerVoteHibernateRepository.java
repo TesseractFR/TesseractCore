@@ -2,6 +2,7 @@ package onl.tesseract.core.persistence.hibernate.vote;
 
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import onl.tesseract.core.persistence.hibernate.DaoUtils;
 import onl.tesseract.core.vote.PlayerVote;
@@ -11,6 +12,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collection;
 import java.util.List;
@@ -91,14 +93,15 @@ public final class PlayerVoteHibernateRepository implements PlayerVoteRepository
 
             Root<PlayerVoteEntity> root = query.from(PlayerVoteEntity.class);
             query.select(builder.count(root));
-            // Each call to where() replaces the previous restriction, as in the former implementation.
+            List<Predicate> predicates = new ArrayList<>();
             if (playerID != null)
-                query.where(builder.equal(root.<String>get("playerID"), playerID.toString()));
+                predicates.add(builder.equal(root.<UUID>get("playerID"), playerID));
             if (since != null)
-                query.where(builder.between(root.<Timestamp>get("date"), Timestamp.from(since),
+                predicates.add(builder.between(root.<Timestamp>get("date"), Timestamp.from(since),
                         Timestamp.from(Instant.now())));
             if (serviceName != null)
-                query.where(builder.equal(root.<String>get("site").<String>get("serviceName"), serviceName));
+                predicates.add(builder.equal(root.<String>get("site").<String>get("serviceName"), serviceName));
+            query.where(predicates.toArray(new Predicate[0]));
 
             return session.createQuery(query).getSingleResult();
         });
