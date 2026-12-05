@@ -47,6 +47,7 @@ import onl.tesseract.lib.translation.LanguageManager;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.Locale;
 import java.util.Objects;
 
 public class TesseractCorePlugin extends JavaPlugin {
@@ -98,7 +99,8 @@ public class TesseractCorePlugin extends JavaPlugin {
         container.registerService(TPlayerInfoService.class, new TPlayerInfoService());
         AfkManager afkManager = container.registerService(AfkManager.class, new AfkManager());
         afkManager.startTask();
-        LanguageManager.loadLanguages(
+        LanguageManager.init(
+                Locale.FRANCE,
                 config.getLanguageRepoBaseUrl(),
                 config.getLanguageModule(),
                 ServiceContainer.get(TPlayerInfoService.class));
